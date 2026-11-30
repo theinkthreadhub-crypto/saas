@@ -97,7 +97,8 @@ pnpm dev              # run all apps locally
 pnpm test             # unit tests (must pass before PR)
 pnpm test:e2e         # Playwright
 pnpm lint && pnpm typecheck
-pnpm db:migrate       # apply migrations (local + cloud via env)
+pnpm db:migrate sqlite    # apply local migrations (SQLITE_PATH)
+pnpm db:migrate postgres  # apply cloud migrations (DATABASE_URL)
 ```
 (If a command does not exist yet, create it and record it here.)
 

@@ -12,7 +12,7 @@ Agents: `claude` · `antigravity` · `codex`. Claim ONE task at a time. Update t
 - [ ] Error log system per DECISIONS #23 (codes, simple English fix steps, Sentry)
 - [x] Monorepo setup: pnpm + Turborepo, TypeScript strict, ESLint, Prettier (claude, 2026-11-27)
 - [x] GitHub Actions CI: lint, typecheck, unit tests on every PR (claude, 2026-11-27)
-- [~] (codex, 2026-11-30) `packages/db`: Drizzle schema for core tables (see ARCHITECTURE.md §3), SQLite + Postgres migrations
+- [x] `packages/db`: Drizzle schema for core tables (see ARCHITECTURE.md §3), SQLite + Postgres migrations (codex, 2026-11-30)
 - [x] UUID v7 helper, money helper (paise ↔ rupees, rounding), date/fin-year helper + tests (claude, 2026-11-27)
 - [ ] `packages/core`: voucher engine (one transaction: voucher + items + stock_moves + ledger_entries + bill_no + outbox)
 - [ ] Unit tests for voucher engine: sale, return, cancel, partial payment, discount, round-off
@@ -102,6 +102,13 @@ Files: ...
 Left / next step: ...
 Warnings: ...
 ```
+
+### 2026-11-30 — codex — P0-3 core database schema
+
+- Done: 18 core tables with mirrored Drizzle schemas, scoped foreign keys, UUID v7 checks, unique bill numbers, and initial migrations for both engines.
+- Files: `packages/db`, root migration command, lockfile and environment example.
+- Verified: lint, typecheck, build and 20 tests. Both migration commands also ran twice against disposable SQLite and embedded PostgreSQL databases.
+- Next: P0-4 voucher engine. Set `updated_at` in write operations and use the application UUID helper when creating rows. API roles and row-level security are tracked in Phase 3.
 
 ### 2026-11-27 — claude — Phase 0 start: monorepo + core helpers
 - Done: pnpm workspaces + Turborepo, TS strict base config (`packages/config`), ESLint (typescript-eslint strict) + Prettier,
