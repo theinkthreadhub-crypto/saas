@@ -15,7 +15,7 @@ Agents: `claude` · `antigravity` · `codex`. Claim ONE task at a time. Update t
 - [x] `packages/db`: Drizzle schema for core tables (see ARCHITECTURE.md §3), SQLite + Postgres migrations (codex, 2026-11-30)
 - [x] UUID v7 helper, money helper (paise ↔ rupees, rounding), date/fin-year helper + tests (claude, 2026-11-27)
 - [x] `packages/core`: voucher engine (one transaction: voucher + items + stock_moves + ledger_entries + bill_no + outbox) (codex, 2026-12-01)
-- [~] (codex, 2026-12-01) Unit tests for voucher engine: sale, return, cancel, partial payment, discount, round-off
+- [x] Voucher engine tests: sale, return, cancel, partial payment, discount, round-off, GST, retries and crash recovery (codex, 2026-12-01)
 - [ ] i18n setup (English only, en.json) in `packages/ui`
 
 ## Phase 1 — Offline billing (desktop)
@@ -103,6 +103,12 @@ Files: ...
 Left / next step: ...
 Warnings: ...
 ```
+
+### 2026-12-01 — codex — P0-5 voucher engine tests
+
+- Done: check debits and credits per voucher, exact returns and cancellation reversals, both round-off directions, and one bill per retry.
+- Added a SQLite writer crash fixture that terminates before commit. The retry keeps the same bill number, with no persisted rows from the interrupted attempt.
+- Verified: lint, typecheck and all 28 tests. Next: P0-6 error logging.
 
 ### 2026-12-01 — codex — P0-4 voucher engine
 
