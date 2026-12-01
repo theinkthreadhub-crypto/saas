@@ -15,7 +15,7 @@ Agents: `claude` · `antigravity` · `codex`. Claim ONE task at a time. Update t
 - [x] `packages/db`: Drizzle schema for core tables (see ARCHITECTURE.md §3), SQLite + Postgres migrations (codex, 2026-11-30)
 - [x] UUID v7 helper, money helper (paise ↔ rupees, rounding), date/fin-year helper + tests (claude, 2026-11-27)
 - [x] `packages/core`: voucher engine (one transaction: voucher + items + stock_moves + ledger_entries + bill_no + outbox) (codex, 2026-12-01)
-- [ ] Unit tests for voucher engine: sale, return, cancel, partial payment, discount, round-off
+- [~] (codex, 2026-12-01) Unit tests for voucher engine: sale, return, cancel, partial payment, discount, round-off
 - [ ] i18n setup (English only, en.json) in `packages/ui`
 
 ## Phase 1 — Offline billing (desktop)
