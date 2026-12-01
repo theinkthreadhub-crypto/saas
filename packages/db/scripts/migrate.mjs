@@ -7,6 +7,8 @@ const migrationsFolder = (dialect) => fileURLToPath(new URL(`../migrations/${dia
 
 function applySQLiteMigrations(db) {
   const migrations = readMigrationFiles({ migrationsFolder: migrationsFolder("sqlite") });
+  // Table rebuilds must temporarily allow forward references inside the migration transaction.
+  db.exec("PRAGMA foreign_keys = OFF");
   db.exec("BEGIN IMMEDIATE");
   try {
     db.exec(
@@ -19,10 +21,15 @@ function applySQLiteMigrations(db) {
       for (const statement of migration.sql) db.exec(statement);
       insert.run(migration.folderMillis, migration.hash);
     }
+    if (db.prepare("PRAGMA foreign_key_check").get()) {
+      throw new Error("SQLite migration would leave invalid foreign keys.");
+    }
     db.exec("COMMIT");
   } catch (error) {
     db.exec("ROLLBACK");
     throw error;
+  } finally {
+    db.exec("PRAGMA foreign_keys = ON");
   }
 }
 

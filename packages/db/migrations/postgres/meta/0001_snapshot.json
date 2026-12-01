@@ -1,0 +1,2035 @@
+{
+  "id": "c6327791-6692-4fee-98f5-5dbbcb92eb6b",
+  "prevId": "17be23f5-6fc4-48ac-9e9e-e2e25e2bbe98",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.activity_log": {
+      "name": "activity_log",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "device_id": {
+          "name": "device_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "screen": {
+          "name": "screen",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "activity_log_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "activity_log_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "activity_log",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "activity_log_outlet_id_scope_fk": {
+          "name": "activity_log_outlet_id_scope_fk",
+          "tableFrom": "activity_log",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "activity_log_user_id_scope_fk": {
+          "name": "activity_log_user_id_scope_fk",
+          "tableFrom": "activity_log",
+          "tableTo": "users",
+          "columnsFrom": ["tenant_id", "company_id", "user_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "activity_log_device_id_scope_fk": {
+          "name": "activity_log_device_id_scope_fk",
+          "tableFrom": "activity_log",
+          "tableTo": "devices",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id", "device_id"],
+          "columnsTo": ["tenant_id", "company_id", "outlet_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "activity_log_scope_id_key": {
+          "name": "activity_log_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "activity_log_id_v7": {
+          "name": "activity_log_id_v7",
+          "value": "\"activity_log\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.audit_log": {
+      "name": "audit_log",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_id": {
+          "name": "user_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "entity_id": {
+          "name": "entity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "entity_type": {
+          "name": "entity_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "action": {
+          "name": "action",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "details": {
+          "name": "details",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "audit_log_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "audit_log_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "audit_log",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "audit_log_outlet_id_scope_fk": {
+          "name": "audit_log_outlet_id_scope_fk",
+          "tableFrom": "audit_log",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "audit_log_user_id_scope_fk": {
+          "name": "audit_log_user_id_scope_fk",
+          "tableFrom": "audit_log",
+          "tableTo": "users",
+          "columnsFrom": ["tenant_id", "company_id", "user_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "audit_log_scope_id_key": {
+          "name": "audit_log_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "audit_log_id_v7": {
+          "name": "audit_log_id_v7",
+          "value": "\"audit_log\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.bill_series": {
+      "name": "bill_series",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "device_id": {
+          "name": "device_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fin_year": {
+          "name": "fin_year",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "series": {
+          "name": "series",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "next_bill_no": {
+          "name": "next_bill_no",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "bill_series_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "bill_series_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "bill_series",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "bill_series_outlet_id_scope_fk": {
+          "name": "bill_series_outlet_id_scope_fk",
+          "tableFrom": "bill_series",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "bill_series_device_id_scope_fk": {
+          "name": "bill_series_device_id_scope_fk",
+          "tableFrom": "bill_series",
+          "tableTo": "devices",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id", "device_id"],
+          "columnsTo": ["tenant_id", "company_id", "outlet_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "bill_series_scope_id_key": {
+          "name": "bill_series_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        },
+        "bill_series_numbering_key": {
+          "name": "bill_series_numbering_key",
+          "nullsNotDistinct": false,
+          "columns": ["company_id", "fin_year", "series"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "bill_series_id_v7": {
+          "name": "bill_series_id_v7",
+          "value": "\"bill_series\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.companies": {
+      "name": "companies",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "gstin": {
+          "name": "gstin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "companies_tenant_id_tenants_id_fk": {
+          "name": "companies_tenant_id_tenants_id_fk",
+          "tableFrom": "companies",
+          "tableTo": "tenants",
+          "columnsFrom": ["tenant_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "companies_tenant_id_id_key": {
+          "name": "companies_tenant_id_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "companies_id_v7": {
+          "name": "companies_id_v7",
+          "value": "\"companies\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        },
+        "companies_self_scope": {
+          "name": "companies_self_scope",
+          "value": "\"companies\".\"company_id\" = \"companies\".\"id\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.devices": {
+      "name": "devices",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_synced_at": {
+          "name": "last_synced_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "devices_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "devices_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "devices",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "devices_outlet_id_scope_fk": {
+          "name": "devices_outlet_id_scope_fk",
+          "tableFrom": "devices",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "devices_scope_id_key": {
+          "name": "devices_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        },
+        "devices_outlet_id_key": {
+          "name": "devices_outlet_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "outlet_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "devices_id_v7": {
+          "name": "devices_id_v7",
+          "value": "\"devices\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.items": {
+      "name": "items",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sku": {
+          "name": "sku",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "hsn": {
+          "name": "hsn",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unit_id": {
+          "name": "unit_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "items_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "items_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "items",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "items_unit_id_scope_fk": {
+          "name": "items_unit_id_scope_fk",
+          "tableFrom": "items",
+          "tableTo": "units",
+          "columnsFrom": ["tenant_id", "company_id", "unit_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "items_scope_id_key": {
+          "name": "items_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "items_id_v7": {
+          "name": "items_id_v7",
+          "value": "\"items\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.ledger_entries": {
+      "name": "ledger_entries",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "voucher_id": {
+          "name": "voucher_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ledger_id": {
+          "name": "ledger_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "debit": {
+          "name": "debit",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "credit": {
+          "name": "credit",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ledger_entries_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "ledger_entries_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "ledger_entries",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ledger_entries_outlet_id_scope_fk": {
+          "name": "ledger_entries_outlet_id_scope_fk",
+          "tableFrom": "ledger_entries",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ledger_entries_voucher_id_scope_fk": {
+          "name": "ledger_entries_voucher_id_scope_fk",
+          "tableFrom": "ledger_entries",
+          "tableTo": "vouchers",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id", "voucher_id"],
+          "columnsTo": ["tenant_id", "company_id", "outlet_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "ledger_entries_ledger_id_scope_fk": {
+          "name": "ledger_entries_ledger_id_scope_fk",
+          "tableFrom": "ledger_entries",
+          "tableTo": "ledgers",
+          "columnsFrom": ["tenant_id", "company_id", "ledger_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ledger_entries_scope_id_key": {
+          "name": "ledger_entries_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "ledger_entries_id_v7": {
+          "name": "ledger_entries_id_v7",
+          "value": "\"ledger_entries\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.ledgers": {
+      "name": "ledgers",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_type": {
+          "name": "account_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "ledgers_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "ledgers_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "ledgers",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "ledgers_scope_id_key": {
+          "name": "ledgers_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "ledgers_id_v7": {
+          "name": "ledgers_id_v7",
+          "value": "\"ledgers\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.outbox": {
+      "name": "outbox",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "device_id": {
+          "name": "device_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "idempotency_key": {
+          "name": "idempotency_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "event_type": {
+          "name": "event_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payload": {
+          "name": "payload",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "synced_at": {
+          "name": "synced_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "outbox_pending_idx": {
+          "name": "outbox_pending_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "company_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "synced_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "outbox_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "outbox_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "outbox",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "outbox_outlet_id_scope_fk": {
+          "name": "outbox_outlet_id_scope_fk",
+          "tableFrom": "outbox",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "outbox_device_id_scope_fk": {
+          "name": "outbox_device_id_scope_fk",
+          "tableFrom": "outbox",
+          "tableTo": "devices",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id", "device_id"],
+          "columnsTo": ["tenant_id", "company_id", "outlet_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "outbox_scope_id_key": {
+          "name": "outbox_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        },
+        "outbox_idempotency_key": {
+          "name": "outbox_idempotency_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "idempotency_key"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "outbox_id_v7": {
+          "name": "outbox_id_v7",
+          "value": "\"outbox\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.outlets": {
+      "name": "outlets",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "outlets_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "outlets_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "outlets",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "outlets_scope_id_key": {
+          "name": "outlets_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "outlets_id_v7": {
+          "name": "outlets_id_v7",
+          "value": "\"outlets\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.parties": {
+      "name": "parties",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "gstin": {
+          "name": "gstin",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "parties_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "parties_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "parties",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "parties_scope_id_key": {
+          "name": "parties_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "parties_id_v7": {
+          "name": "parties_id_v7",
+          "value": "\"parties\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.roles": {
+      "name": "roles",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "permissions": {
+          "name": "permissions",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "roles_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "roles_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "roles",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "roles_scope_id_key": {
+          "name": "roles_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "roles_id_v7": {
+          "name": "roles_id_v7",
+          "value": "\"roles\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.stock_moves": {
+      "name": "stock_moves",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "voucher_id": {
+          "name": "voucher_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantity_delta": {
+          "name": "quantity_delta",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "stock_moves_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "stock_moves_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "stock_moves",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_moves_outlet_id_scope_fk": {
+          "name": "stock_moves_outlet_id_scope_fk",
+          "tableFrom": "stock_moves",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_moves_voucher_id_scope_fk": {
+          "name": "stock_moves_voucher_id_scope_fk",
+          "tableFrom": "stock_moves",
+          "tableTo": "vouchers",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id", "voucher_id"],
+          "columnsTo": ["tenant_id", "company_id", "outlet_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "stock_moves_item_id_scope_fk": {
+          "name": "stock_moves_item_id_scope_fk",
+          "tableFrom": "stock_moves",
+          "tableTo": "items",
+          "columnsFrom": ["tenant_id", "company_id", "item_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "stock_moves_scope_id_key": {
+          "name": "stock_moves_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "stock_moves_id_v7": {
+          "name": "stock_moves_id_v7",
+          "value": "\"stock_moves\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tenants": {
+      "name": "tenants",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "tenants_id_v7": {
+          "name": "tenants_id_v7",
+          "value": "\"tenants\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        },
+        "tenants_self_scope": {
+          "name": "tenants_self_scope",
+          "value": "\"tenants\".\"tenant_id\" = \"tenants\".\"id\" and \"tenants\".\"company_id\" is null"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.units": {
+      "name": "units",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "symbol": {
+          "name": "symbol",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "units_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "units_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "units",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "units_scope_id_key": {
+          "name": "units_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "units_id_v7": {
+          "name": "units_id_v7",
+          "value": "\"units\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.users": {
+      "name": "users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "login_id": {
+          "name": "login_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role_id": {
+          "name": "role_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pin_hash": {
+          "name": "pin_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "users_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "users_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "users",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "users_outlet_id_scope_fk": {
+          "name": "users_outlet_id_scope_fk",
+          "tableFrom": "users",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "users_role_id_scope_fk": {
+          "name": "users_role_id_scope_fk",
+          "tableFrom": "users",
+          "tableTo": "roles",
+          "columnsFrom": ["tenant_id", "company_id", "role_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "users_scope_id_key": {
+          "name": "users_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        },
+        "users_login_key": {
+          "name": "users_login_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "login_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "users_id_v7": {
+          "name": "users_id_v7",
+          "value": "\"users\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.voucher_items": {
+      "name": "voucher_items",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "voucher_id": {
+          "name": "voucher_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "item_id": {
+          "name": "item_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quantity": {
+          "name": "quantity",
+          "type": "numeric",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "unit_price": {
+          "name": "unit_price",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "discount": {
+          "name": "discount",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tax_amount": {
+          "name": "tax_amount",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "line_total": {
+          "name": "line_total",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "voucher_items_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "voucher_items_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "voucher_items",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "voucher_items_outlet_id_scope_fk": {
+          "name": "voucher_items_outlet_id_scope_fk",
+          "tableFrom": "voucher_items",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "voucher_items_voucher_id_scope_fk": {
+          "name": "voucher_items_voucher_id_scope_fk",
+          "tableFrom": "voucher_items",
+          "tableTo": "vouchers",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id", "voucher_id"],
+          "columnsTo": ["tenant_id", "company_id", "outlet_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "voucher_items_item_id_scope_fk": {
+          "name": "voucher_items_item_id_scope_fk",
+          "tableFrom": "voucher_items",
+          "tableTo": "items",
+          "columnsFrom": ["tenant_id", "company_id", "item_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "voucher_items_scope_id_key": {
+          "name": "voucher_items_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "voucher_items_id_v7": {
+          "name": "voucher_items_id_v7",
+          "value": "\"voucher_items\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.vouchers": {
+      "name": "vouchers",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "tenant_id": {
+          "name": "tenant_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "company_id": {
+          "name": "company_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outlet_id": {
+          "name": "outlet_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "device_id": {
+          "name": "device_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "original_voucher_id": {
+          "name": "original_voucher_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "party_id": {
+          "name": "party_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fin_year": {
+          "name": "fin_year",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "series": {
+          "name": "series",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bill_no": {
+          "name": "bill_no",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total": {
+          "name": "total",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "posted_at": {
+          "name": "posted_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "cancellation_reason": {
+          "name": "cancellation_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "vouchers_original_idx": {
+          "name": "vouchers_original_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "company_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "outlet_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "original_voucher_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "vouchers_tenant_id_company_id_companies_tenant_id_id_fk": {
+          "name": "vouchers_tenant_id_company_id_companies_tenant_id_id_fk",
+          "tableFrom": "vouchers",
+          "tableTo": "companies",
+          "columnsFrom": ["tenant_id", "company_id"],
+          "columnsTo": ["tenant_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "vouchers_outlet_id_scope_fk": {
+          "name": "vouchers_outlet_id_scope_fk",
+          "tableFrom": "vouchers",
+          "tableTo": "outlets",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "vouchers_device_id_scope_fk": {
+          "name": "vouchers_device_id_scope_fk",
+          "tableFrom": "vouchers",
+          "tableTo": "devices",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id", "device_id"],
+          "columnsTo": ["tenant_id", "company_id", "outlet_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "vouchers_party_id_scope_fk": {
+          "name": "vouchers_party_id_scope_fk",
+          "tableFrom": "vouchers",
+          "tableTo": "parties",
+          "columnsFrom": ["tenant_id", "company_id", "party_id"],
+          "columnsTo": ["tenant_id", "company_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "vouchers_original_scope_fk": {
+          "name": "vouchers_original_scope_fk",
+          "tableFrom": "vouchers",
+          "tableTo": "vouchers",
+          "columnsFrom": ["tenant_id", "company_id", "outlet_id", "original_voucher_id"],
+          "columnsTo": ["tenant_id", "company_id", "outlet_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "vouchers_scope_id_key": {
+          "name": "vouchers_scope_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "id"]
+        },
+        "vouchers_outlet_id_key": {
+          "name": "vouchers_outlet_id_key",
+          "nullsNotDistinct": false,
+          "columns": ["tenant_id", "company_id", "outlet_id", "id"]
+        },
+        "vouchers_bill_number_key": {
+          "name": "vouchers_bill_number_key",
+          "nullsNotDistinct": false,
+          "columns": ["company_id", "fin_year", "series", "bill_no"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "vouchers_id_v7": {
+          "name": "vouchers_id_v7",
+          "value": "\"vouchers\".\"id\"::text ~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'"
+        },
+        "vouchers_cancel_reason": {
+          "name": "vouchers_cancel_reason",
+          "value": "\"vouchers\".\"status\" <> 'cancelled' or nullif(trim(\"vouchers\".\"cancellation_reason\"), '') is not null"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

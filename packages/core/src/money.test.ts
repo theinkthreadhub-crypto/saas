@@ -55,6 +55,9 @@ describe("gstOnTaxable", () => {
     const g = gstOnTaxable(10000, 12, true);
     expect(g).toEqual({ taxable: 10000, cgst: 0, sgst: 0, igst: 1200, total: 11200 });
   });
+  it("splits rates with an odd basis point without rounding the rate first", () => {
+    expect(gstOnTaxable(50000, 0.01, false)).toMatchObject({ cgst: 3, sgst: 3, total: 50006 });
+  });
   it("handles 0% and 5% slabs", () => {
     expect(gstOnTaxable(5000, 0, false).total).toBe(5000);
     expect(gstOnTaxable(20000, 5, false)).toMatchObject({ cgst: 500, sgst: 500 });
