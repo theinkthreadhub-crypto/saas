@@ -1,0 +1,27 @@
+{
+  "name": "@setupro/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./postgres": "./src/postgres.ts",
+    "./sqlite": "./src/sqlite.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "generate": "drizzle-kit generate --config drizzle.postgres.config.ts && drizzle-kit generate --config drizzle.sqlite.config.ts",
+    "db:migrate": "node scripts/migrate.mjs"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "postgres": "3.4.8"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.15",
+    "@setupro/config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "drizzle-kit": "0.31.10"
+  }
+}

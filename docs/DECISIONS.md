@@ -219,3 +219,13 @@ Main: **EXE (NSIS, Tauri)** for shops — small, simple, no admin needed, works 
 Also build **MSI (WiX, Tauri)** for big clients whose IT installs on many PCs. Both from the same CI build.
 Not MSIX: Tauri does not build it, needs a mandatory signing certificate, and its sandbox can block printers/USB/local DB.
 Buy a code-signing certificate before pilot so Windows does not show "Unknown publisher" warning.
+
+## #30 — Core database scope and migrations (2026-11-30, codex)
+
+Decision: `packages/db` exports separate Drizzle schemas with the same logical tables. Tenant rows use their own
+ID as `tenant_id` and have a null `company_id`. Company rows use their own ID as `company_id`. Scoped foreign
+keys tie operational rows to their tenant and company, and devices and voucher children to the applicable outlet.
+
+Generate dialect-specific migrations with Drizzle Kit. Use Node's SQLite driver for the local CLI and Postgres.js
+for PostgreSQL. SQLite decimal quantities use text to preserve precision. PGlite is used in tests to run PostgreSQL
+DDL without a remote service. PostgreSQL access policies remain part of the API/auth milestone.
