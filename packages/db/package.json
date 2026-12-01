@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     "./postgres": "./src/postgres.ts",
-    "./sqlite": "./src/sqlite.ts"
+    "./sqlite": "./src/sqlite.ts",
+    "./sqlite-vouchers": "./src/sqlite-vouchers.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -16,7 +17,8 @@
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
-    "postgres": "3.4.8"
+    "postgres": "3.4.8",
+    "@setupro/core": "workspace:*"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.3.15",

@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PGlite } from "@electric-sql/pglite";
+import { readMigrationFiles } from "drizzle-orm/migrator";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { expect, test } from "vitest";
@@ -70,6 +71,54 @@ test("SQLite migration CLI applies twice and enforces scope and integer paise", 
       expect(db.prepare("SELECT total FROM vouchers").get()?.total).toBe(1200);
     } finally {
       db.close();
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("SQLite upgrades a populated voucher and preserves its ledger entries", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "setupro-db-upgrade-"));
+  const path = join(dir, "local.sqlite");
+  const script = fileURLToPath(new URL("../scripts/migrate.mjs", import.meta.url));
+  const migrationsFolder = fileURLToPath(new URL("../migrations/sqlite/", import.meta.url));
+  try {
+    const db = new DatabaseSync(path);
+    try {
+      const [initial] = readMigrationFiles({ migrationsFolder });
+      if (!initial) throw new Error("Initial migration missing.");
+      for (const statement of initial.sql) db.exec(statement);
+      db.exec("CREATE TABLE __drizzle_migrations (created_at INTEGER PRIMARY KEY, hash TEXT NOT NULL)");
+      db.prepare("INSERT INTO __drizzle_migrations VALUES (?, ?)").run(initial.folderMillis, initial.hash);
+      await verifySchema(async (statement) => {
+        db.exec(statement);
+        await Promise.resolve();
+      }, sqlite);
+      db.prepare(
+        "INSERT INTO ledgers (id, tenant_id, company_id, name, account_type) VALUES (?, ?, ?, 'Sales', 'income')",
+      ).run(id(11), id(1), id(2));
+      db.prepare(
+        `INSERT INTO ledger_entries (id, tenant_id, company_id, outlet_id, voucher_id, ledger_id, debit, credit)
+        VALUES (?, ?, ?, ?, ?, ?, 0, 1200)`,
+      ).run(id(12), id(1), id(2), id(3), id(6), id(11));
+    } finally {
+      db.close();
+    }
+    execFileSync(process.execPath, [script, "sqlite"], {
+      env: { ...process.env, SQLITE_PATH: path },
+      stdio: "pipe",
+    });
+    const migrated = new DatabaseSync(path);
+    try {
+      expect(
+        migrated.prepare("SELECT original_voucher_id, total FROM vouchers WHERE id = ?").get(id(6)),
+      ).toEqual({ original_voucher_id: null, total: 1200 });
+      expect(migrated.prepare("SELECT credit FROM ledger_entries WHERE id = ?").get(id(12))?.credit).toBe(
+        1200,
+      );
+      expect(migrated.prepare("PRAGMA foreign_key_check").all()).toEqual([]);
+    } finally {
+      migrated.close();
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

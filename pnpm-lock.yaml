@@ -40,6 +40,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@setupro/core':
+        specifier: workspace:*
+        version: link:../core
       drizzle-orm:
         specifier: 0.45.2
         version: 0.45.2(@electric-sql/pglite@0.3.15)(postgres@3.4.8)

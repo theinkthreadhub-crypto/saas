@@ -1,0 +1,3 @@
+ALTER TABLE "vouchers" ADD COLUMN "original_voucher_id" uuid;--> statement-breakpoint
+ALTER TABLE "vouchers" ADD CONSTRAINT "vouchers_original_scope_fk" FOREIGN KEY ("tenant_id","company_id","outlet_id","original_voucher_id") REFERENCES "public"."vouchers"("tenant_id","company_id","outlet_id","id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "vouchers_original_idx" ON "vouchers" USING btree ("tenant_id","company_id","outlet_id","original_voucher_id");

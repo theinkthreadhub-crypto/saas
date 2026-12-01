@@ -18,3 +18,9 @@ Use Node 22.13 or newer for the SQLite CLI. Back up an existing SQLite database 
 After changing both dialect schemas, run `pnpm --filter @setupro/db generate` and commit both migration directories along with the schema changes. Run `pnpm test` to validate the migrations against SQLite and embedded PostgreSQL.
 
 PostgreSQL tenant roles and row-level security policies are part of the API/auth work in Phase 3. Use a local or otherwise isolated database for development.
+
+## Voucher posting
+
+Call `createVoucherEngine(createSQLiteVoucherStore(db))` with an open, migrated Node SQLite connection. Import the engine from `@setupro/core` and the store from `@setupro/db/sqlite-vouchers`. Configure ledgers and a bill series for the counter and financial year first. Generate the voucher UUID when opening the form and reuse it when retrying a submission.
+
+Use the shop-local business date to select the financial year. The engine uses the commit-time clock for posting timestamps. It posts sales, standalone receipts, full same-outlet returns and cancellations. A return reverses the original sale's recorded amounts, stock and settlement split. Cancellation retains the original records, adds reversals and records the operator's reason. Receipt allocation against a specific invoice, partial returns and cloud posting need their own business rules and integration.

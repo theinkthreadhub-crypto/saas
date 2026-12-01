@@ -14,7 +14,7 @@ Agents: `claude` · `antigravity` · `codex`. Claim ONE task at a time. Update t
 - [x] GitHub Actions CI: lint, typecheck, unit tests on every PR (claude, 2026-11-27)
 - [x] `packages/db`: Drizzle schema for core tables (see ARCHITECTURE.md §3), SQLite + Postgres migrations (codex, 2026-11-30)
 - [x] UUID v7 helper, money helper (paise ↔ rupees, rounding), date/fin-year helper + tests (claude, 2026-11-27)
-- [~] (codex, 2026-12-01) `packages/core`: voucher engine (one transaction: voucher + items + stock_moves + ledger_entries + bill_no + outbox)
+- [x] `packages/core`: voucher engine (one transaction: voucher + items + stock_moves + ledger_entries + bill_no + outbox) (codex, 2026-12-01)
 - [ ] Unit tests for voucher engine: sale, return, cancel, partial payment, discount, round-off
 - [ ] i18n setup (English only, en.json) in `packages/ui`
 
@@ -89,6 +89,7 @@ Agents: `claude` · `antigravity` · `codex`. Claim ONE task at a time. Update t
 ---
 
 ## Questions for owner
+- For partial returns and receipts allocated to a bill, how should refunds be split between cash and credit after later payments?
 - (agents add questions here; owner answers inline)
 
 ---
@@ -102,6 +103,13 @@ Files: ...
 Left / next step: ...
 Warnings: ...
 ```
+
+### 2026-12-01 — codex — P0-4 voucher engine
+
+- Done: sale, full return, standalone receipt and cancellation with a single SQLite writer transaction. Retries reuse voucher IDs and failed writes roll back numbering and posting rows.
+- Files: `packages/core/src/vouchers`, SQLite adapter, dialect migrations and integration tests in `packages/db`.
+- Verified: frozen install, lint, typecheck, build and 25 tests, including populated SQLite upgrade and outbox failure rollback.
+- Next: P0-5 voucher coverage and gate validation. Partial returns and invoice-specific receipt allocation need owner rules. PostgreSQL posting integration is deferred to the cloud application.
 
 ### 2026-11-30 — codex — P0-3 core database schema
 

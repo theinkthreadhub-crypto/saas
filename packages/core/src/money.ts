@@ -23,28 +23,29 @@ export function rupeesToPaise(input: string): Paise {
 }
 
 /** Round half away from zero, on integers only. */
-function divRound(numerator: number, denominator: number): number {
-  const sign = Math.sign(numerator) * Math.sign(denominator) || 1;
-  const n = Math.abs(numerator);
-  const d = Math.abs(denominator);
-  return sign * Math.floor((n * 2 + d) / (d * 2));
+function divRound(numerator: bigint, denominator: bigint): number {
+  const magnitude = numerator < 0n ? -numerator : numerator;
+  const result = Number((magnitude * 2n + denominator) / (denominator * 2n));
+  assertPaise(result, "calculated amount");
+  return numerator < 0n ? -result : result;
 }
 
 /** rate (paise) × quantity, where quantity has up to 3 decimals (e.g. 1.250 kg). */
 export function lineAmount(rate: Paise, quantity: number): Paise {
   assertPaise(rate, "rate");
   const qtyMilli = Math.round(quantity * 1000);
-  if (Math.abs(qtyMilli - quantity * 1000) > 1e-6) {
+  if (!Number.isSafeInteger(qtyMilli) || Math.abs(qtyMilli - quantity * 1000) > 1e-6) {
     throw new RangeError(`Quantity can have at most 3 decimals, got ${quantity}`);
   }
-  return divRound(rate * qtyMilli, 1000);
+  return divRound(BigInt(rate) * BigInt(qtyMilli), 1000n);
 }
 
 /** Percentage of an amount. percent may have up to 2 decimals (e.g. 2.5, 18). */
 export function percentOf(amount: Paise, percent: number): Paise {
   assertPaise(amount);
   const basisPoints = Math.round(percent * 100);
-  return divRound(amount * basisPoints, 10000);
+  if (!Number.isSafeInteger(basisPoints)) throw new RangeError("Invalid percentage.");
+  return divRound(BigInt(amount) * BigInt(basisPoints), 10_000n);
 }
 
 export interface GstSplit {
@@ -65,14 +66,16 @@ export function gstOnTaxable(taxable: Paise, ratePercent: number, interState: bo
     const igst = percentOf(taxable, ratePercent);
     return { taxable, cgst: 0, sgst: 0, igst, total: taxable + igst };
   }
-  const half = percentOf(taxable, ratePercent / 2);
+  const basisPoints = Math.round(ratePercent * 100);
+  if (!Number.isSafeInteger(basisPoints)) throw new RangeError("Invalid GST rate.");
+  const half = divRound(BigInt(taxable) * BigInt(basisPoints), 20_000n);
   return { taxable, cgst: half, sgst: half, igst: 0, total: taxable + half * 2 };
 }
 
 /** Round a bill total to the nearest rupee. Returns the rounded total and the round-off entry. */
 export function roundOffToRupee(total: Paise): { rounded: Paise; roundOff: Paise } {
   assertPaise(total);
-  const rounded = divRound(total, 100) * 100;
+  const rounded = divRound(BigInt(total), 100n) * 100;
   return { rounded, roundOff: rounded - total };
 }
 

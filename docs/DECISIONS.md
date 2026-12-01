@@ -229,3 +229,12 @@ keys tie operational rows to their tenant and company, and devices and voucher c
 Generate dialect-specific migrations with Drizzle Kit. Use Node's SQLite driver for the local CLI and Postgres.js
 for PostgreSQL. SQLite decimal quantities use text to preserve precision. PGlite is used in tests to run PostgreSQL
 DDL without a remote service. PostgreSQL access policies remain part of the API/auth milestone.
+
+## #31 — Voucher transaction and reversal scope (2026-12-01, codex)
+
+Decision: Core owns voucher posting and operates through a synchronous transaction interface. The SQLite adapter
+serializes write transactions with `BEGIN IMMEDIATE`. Voucher IDs identify retries and cancellation has its own
+outbox idempotency key. Full returns link to a posted sale in the same outlet and reverse recorded stock and ledger
+amounts, including the original settlement split. A sale may have one active return. Cancel that return before
+cancelling the sale. Standalone receipts debit settlement and credit party receivables. Partial return and invoice
+allocation rules need owner input. PostgreSQL has the return link migration for future cloud integration.

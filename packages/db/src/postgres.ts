@@ -304,6 +304,7 @@ export const vouchers = pgTable(
     type: text("type").notNull(),
     status: text("status").notNull(),
     deviceId: uuid("device_id").notNull(),
+    originalVoucherId: uuid("original_voucher_id"),
     partyId: uuid("party_id"),
     finYear: text("fin_year").notNull(),
     series: text("series").notNull(),
@@ -342,6 +343,12 @@ export const vouchers = pgTable(
       "vouchers_cancel_reason",
       sql`${row.status} <> 'cancelled' or nullif(trim(${row.cancellationReason}), '') is not null`,
     ),
+    index("vouchers_original_idx").on(row.tenantId, row.companyId, row.outletId, row.originalVoucherId),
+    foreignKey({
+      name: "vouchers_original_scope_fk",
+      columns: [row.tenantId, row.companyId, row.outletId, row.originalVoucherId],
+      foreignColumns: [row.tenantId, row.companyId, row.outletId, row.id],
+    }),
     unique("vouchers_bill_number_key").on(row.companyId, row.finYear, row.series, row.billNo),
   ],
 );
